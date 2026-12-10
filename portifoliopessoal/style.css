@@ -1,0 +1,117 @@
+:root{
+    --vermelho:#c8102e;
+    --vermelho-escuro:#8f0b21;
+    --rosa:#fff0f2;
+    --branco:#ffffff;
+    --tinta:#2b0a10;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+    font-family:'Figtree', Arial, Helvetica, sans-serif;
+    line-height:1.7;
+    background:var(--branco);
+    color:var(--tinta);
+    text-align:center;
+}
+h1,h2,h3{ font-family:'Fraunces', Georgia, serif; line-height:1.15; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--tinta); outline-offset:3px;
+}
+
+/* topo */
+.topo{
+    background:var(--vermelho); color:var(--branco);
+    padding:1.2rem 1rem;
+}
+.logo{ font-size:1.8rem; margin-bottom:.5rem; }
+nav ul{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.6rem; }
+nav a{ color:var(--branco); text-decoration:none; font-weight:500; padding-bottom:2px; border-bottom:2px solid transparent; transition:border-color .2s ease; }
+nav a:hover{ border-bottom-color:var(--branco); }
+
+/* início */
+.hero{
+    display:flex; flex-direction:column; align-items:center;
+    padding:3.5rem 1.5rem 4.5rem;
+}
+.foto{
+    width:240px; height:240px; max-width:100%;
+    border-radius:50%; object-fit:cover; object-position:50% 25%;
+    border:8px solid var(--vermelho);
+    box-shadow:0 0 0 8px var(--branco), 0 0 0 12px var(--rosa);
+    margin-bottom:2rem;
+}
+.curso{ color:var(--vermelho); font-weight:600; margin-bottom:.5rem; }
+.nome{ font-size:clamp(2.4rem, 7vw, 4rem); color:var(--vermelho); margin-bottom:1rem; }
+.frase{ font-size:1.2rem; max-width:34ch; margin-bottom:2rem; }
+.botoes{ display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
+.btn{
+    display:inline-block; padding:.8rem 1.8rem; border-radius:999px;
+    font:600 1rem 'Figtree', Arial, sans-serif; text-decoration:none; cursor:pointer;
+    border:2px solid var(--vermelho); transition:background .2s ease, color .2s ease;
+}
+.btn-cheio{ background:var(--vermelho); color:var(--branco); }
+.btn-cheio:hover{ background:var(--vermelho-escuro); border-color:var(--vermelho-escuro); }
+.btn-vazio{ background:var(--branco); color:var(--vermelho); }
+.btn-vazio:hover{ background:var(--vermelho); color:var(--branco); }
+
+/* blocos */
+.bloco{ padding:4.5rem 1.5rem; }
+.bloco-rosa{ background:var(--rosa); }
+.bloco-vermelho{ background:var(--vermelho); color:var(--branco); }
+.container{ max-width:680px; margin:0 auto; }
+.container.largo{ max-width:980px; }
+.container p{ margin-bottom:1rem; font-size:1.1rem; }
+.titulo{
+    font-size:clamp(2rem, 5vw, 2.8rem); color:var(--vermelho); margin-bottom:1.5rem;
+}
+.titulo::after{
+    content:""; display:block; width:64px; height:5px; border-radius:3px;
+    background:currentColor; margin:.8rem auto 0;
+}
+.bloco-vermelho .titulo{ color:var(--branco); }
+
+/* sobre */
+.fatos{ list-style:none; margin-top:2rem; background:var(--branco); border-radius:16px; border:2px solid var(--vermelho); overflow:hidden; }
+.fatos li{ padding:.9rem 1rem; display:flex; flex-direction:column; }
+.fatos li + li{ border-top:1px solid rgba(200,16,46,.25); }
+.fatos strong{ color:var(--vermelho); }
+
+/* projetos */
+.cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; }
+.card{
+    background:var(--branco); border:2px solid var(--vermelho); border-radius:18px;
+    padding:1.8rem 1.4rem; display:flex; flex-direction:column; align-items:center; gap:.6rem;
+}
+.card:first-child{ background:var(--vermelho); color:var(--branco); }
+.card h3{ font-size:1.5rem; color:var(--vermelho); }
+.card:first-child h3{ color:var(--branco); }
+.tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:auto; padding-top:.6rem; }
+.tags b{ font-weight:600; font-size:.85rem; padding:.1rem .8rem; border-radius:999px; border:1.5px solid currentColor; }
+.card .tags{ color:var(--vermelho); }
+.card:first-child .tags{ color:var(--branco); }
+
+/* hobbies */
+.hobbies{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
+.hobbies li{
+    background:var(--branco); color:var(--vermelho); font-weight:600; font-size:1.1rem;
+    padding:.5rem 1.4rem; border-radius:999px;
+}
+
+/* contato */
+form{ display:flex; flex-direction:column; text-align:left; gap:.4rem; margin-top:1.5rem; }
+label{ font-weight:600; color:var(--vermelho); margin-top:.6rem; }
+input, textarea{
+    font:inherit; padding:.8rem 1rem; border:2px solid var(--vermelho); border-radius:12px;
+    background:var(--branco); color:var(--tinta); resize:vertical; width:100%;
+}
+form .btn{ margin-top:1.2rem; align-self:center; }
+#aviso{ min-height:1.6rem; margin:0; font-size:1rem; font-weight:500; color:var(--vermelho); text-align:center; }
+
+footer{ background:var(--vermelho-escuro); color:var(--branco); padding:1.5rem; }
+
+@media (max-width:800px){
+    .cards{ grid-template-columns:1fr; max-width:420px; margin:0 auto; }
+}
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+
